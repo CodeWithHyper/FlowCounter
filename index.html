@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowCounter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="top-app-bar">
+    <div class="top-app-bar__wordmark">FlowCounter</div>
+    <div class="top-app-bar__actions">
+      <nav class="top-app-bar__nav">
+        <a href="#" class="top-app-bar__nav-link top-app-bar__nav-link--active" onclick="showView('counter')">Counter</a>
+        <a href="#" class="top-app-bar__nav-link" onclick="showView('history')">History</a>
+      </nav>
+      <button class="top-app-bar__settings-btn" aria-label="Settings" onclick="openSettings()">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="view-counter" class="main-canvas no-scrollbar">
+
+    <section class="counter-hero">
+      <span id="occupancy-label" class="counter-hero__label">Current Occupancy</span>
+      <div id="count-el" class="counter-hero__number glow-number">0</div>
+      <div class="counter-hero__save-wrap">
+        <button class="btn-save" onclick="save()">Save Current Count</button>
+      </div>
+    </section>
+
+    <section class="action-grid">
+      <div class="action-card action-card--exit" role="button" tabindex="0"
+           aria-label="Exit — decrease count" onclick="decrement()">
+        <span class="material-symbols-outlined action-card__icon">remove_circle</span>
+        <span class="action-card__label">Exit</span>
+      </div>
+      <div class="action-card action-card--enter" role="button" tabindex="0"
+           aria-label="Enter — increase count" onclick="increment()">
+        <span class="material-symbols-outlined action-card__icon"
+              style="font-variation-settings:'FILL' 1">add_circle</span>
+        <span class="action-card__label">Enter</span>
+      </div>
+    </section>
+
+    <section class="entries-section">
+      <div class="entries-header">
+        <h2 class="entries-header__title">Previous Entries</h2>
+      </div>
+      <ul id="save-el" class="entries-list"></ul>
+    </section>
+
+  </main>
+
+  <main id="view-history" class="main-canvas no-scrollbar" hidden>
+
+    <section class="entries-section">
+      <div class="entries-header">
+        <h2 class="entries-header__title">History</h2>
+      </div>
+      <ul id="history-el" class="entries-list">
+        <li class="entries-empty">No saved entries yet.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div id="settings-overlay" class="modal-overlay" hidden>
+    <div class="modal">
+
+      <div class="modal__header">
+        <h2 class="modal__title">Settings</h2>
+        <button class="modal__close-btn" aria-label="Close settings" onclick="closeSettings()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-row__info">
+          <span class="setting-row__label">Max Capacity</span>
+          <span class="setting-row__desc">Warn when count reaches this limit</span>
+        </div>
+        <input id="max-capacity-input" class="setting-input" type="number"
+               min="1" placeholder="e.g. 100" oninput="setMaxCapacity(this.value)" />
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-row__info">
+          <span class="setting-row__label">Light Mode</span>
+          <span class="setting-row__desc">Switch to a light colour scheme</span>
+        </div>
+        <button id="theme-toggle" class="toggle" role="switch" aria-checked="false"
+                onclick="toggleTheme()">
+          <span class="toggle__thumb"></span>
+        </button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-row__info">
+          <span class="setting-row__label">Clear History</span>
+          <span class="setting-row__desc">Remove all saved entries</span>
+        </div>
+        <button class="btn-danger" onclick="clearHistory()">Clear</button>
+      </div>
+
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a href="#" id="nav-counter" class="bottom-nav__item bottom-nav__item--active"
+       aria-current="page" onclick="showView('counter')">
+      <span class="material-symbols-outlined"
+            style="font-variation-settings:'FILL' 1">add_circle</span>
+      <span class="bottom-nav__label">Counter</span>
+    </a>
+    <a href="#" id="nav-history" class="bottom-nav__item bottom-nav__item--inactive"
+       onclick="showView('history')">
+      <span class="material-symbols-outlined">history</span>
+      <span class="bottom-nav__label">History</span>
+    </a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
